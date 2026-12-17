@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { Engine } from './core/Engine.js';
 import { NetworkManager } from './multiplayer/NetworkManager.js';
-
 import { SHOOTERS, GOALKEEPERS } from './data/Footballers.js';
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -35,8 +34,6 @@ window.addEventListener('DOMContentLoaded', () => {
     let aimAngle = 0;
     let aimLeftPressed = false;
     let aimRightPressed = false;
-
-    // Instruction banner
     const instructionBanner = document.getElementById('instruction-banner');
 
     // ============================================
@@ -48,15 +45,24 @@ window.addEventListener('DOMContentLoaded', () => {
                 menuScreen.style.display = 'block';
                 selectionScreen.style.display = 'none';
                 gameHud.style.display = 'none';
+                lobbyScreen.style.display = 'none';
+                break;
+            case 'lobby':
+                menuScreen.style.display = 'none';
+                selectionScreen.style.display = 'none';
+                gameHud.style.display = 'none';
+                lobbyScreen.style.display = 'block';
                 break;
             case 'selection':
                 menuScreen.style.display = 'none';
+                lobbyScreen.style.display = 'none';
                 selectionScreen.style.display = 'block';
                 gameHud.style.display = 'none';
                 populateSelection();
                 break;
             case 'wall':
                 menuScreen.style.display = 'none';
+                lobbyScreen.style.display = 'none';
                 selectionScreen.style.display = 'none';
                 gameHud.style.display = 'block';
                 instructionBanner.textContent = 'DEFENDER: PLACE THE WALL — Press ENTER to confirm';
@@ -69,9 +75,6 @@ window.addEventListener('DOMContentLoaded', () => {
                 break;
             case 'shoot':
                 instructionBanner.textContent = 'SHOT IN PROGRESS...';
-                break;
-            case 'replay':
-                instructionBanner.textContent = 'REPLAY...';
                 break;
             case 'result':
                 instructionBanner.textContent = 'MATCH OVER';
@@ -88,12 +91,8 @@ window.addEventListener('DOMContentLoaded', () => {
         alert(`Match Over! ${winner === 0 ? 'Player 1' : 'Player 2'} wins ${scores[0]}-${scores[1]}`);
     };
 
-    gameManager.onTurnChange = (activePlayerIndex, gm) => {
-        console.log('Turn changed to player', activePlayerIndex);
-    };
-
     // ============================================
-    // PLAYER SELECTION
+    // POPULATE PLAYER SELECTION
     // ============================================
     let selectedShooters = [];
     let selectedGK = null;
@@ -150,12 +149,11 @@ window.addEventListener('DOMContentLoaded', () => {
         div.innerHTML = `
             <div class="rating">${player.rating}</div>
             <div class="name">${player.name}</div>
-            <div class="specialty">${player.specialty || player.nationality}</div>
+            <div class="specialty" style="font-size: 0.6rem; color: #aaa;">${player.specialty || player.nationality}</div>
         `;
         return div;
     }
 
-    // Ready button
     document.getElementById('ready-btn').addEventListener('click', () => {
         gameManager.setSelections(0, selectedShooters, selectedGK);
         gameManager.setSelections(1, selectedShooters, selectedGK);
@@ -234,13 +232,11 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     document.addEventListener('keydown', (e) => {
-        // Aim movement
         if ((gameManager.state === 'aim' || gameManager.state === 'trace') && !e.repeat) {
             if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') aimLeftPressed = true;
             if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') aimRightPressed = true;
         }
 
-        // Wall phase: press ENTER to confirm wall placement and go to aim
         if (gameManager.state === 'wall' && e.key === 'Enter') {
             gameManager.placeWall();
             gameManager.state = 'aim';
@@ -248,7 +244,6 @@ window.addEventListener('DOMContentLoaded', () => {
             startPowerBar();
         }
 
-        // Aim phase: press SPACE to start tracing
         if (gameManager.state === 'aim' && e.key === ' ' && !e.repeat) {
             gameManager.state = 'trace';
             if (gameManager.onStateChange) gameManager.onStateChange(gameManager.state, gameManager);
@@ -285,7 +280,6 @@ window.addEventListener('DOMContentLoaded', () => {
         return SHOOTERS.find(p => p.id === playerId) || { power: 0, accuracy: 0, curve: 0, technique: 50, id: 'default' };
     }
 
-    // Hook into tracing system - when user finishes tracing, execute shot
     engine.tracingSystem.onComplete = (score) => {
         engine.shotEngine.setTraceScore(score);
         engine.shotEngine.execute();
@@ -293,7 +287,6 @@ window.addEventListener('DOMContentLoaded', () => {
         if (gameManager.onStateChange) gameManager.onStateChange(gameManager.state, gameManager);
     };
 
-    // When shot completes (ball stops or scores), advance match
     engine.shotEngine.shootComplete = (goal, result) => {
         const scorerIdx = gameManager.getCurrentShooter();
         if (goal) {
@@ -316,8 +309,10 @@ window.addEventListener('DOMContentLoaded', () => {
     };
 
     // ============================================
-    // MENU / NETWORK BUTTONS
+    // NETWORK CONNECTION & UI LISTENERS
     // ============================================
+    network.connect();
+
     const createBtn = document.getElementById('create-room-btn');
     const joinBtn = document.getElementById('join-room-btn');
     const confirmJoinBtn = document.getElementById('confirm-join-btn');
@@ -330,7 +325,6 @@ window.addEventListener('DOMContentLoaded', () => {
         network.createRoom(username);
         gameManager.addPlayer(username, 'home');
         gameManager.setLocalPlayer(0);
-        // For local play, go directly to selection
         gameManager.state = 'selection';
         if (gameManager.onStateChange) gameManager.onStateChange(gameManager.state, gameManager);
     });
@@ -347,14 +341,13 @@ window.addEventListener('DOMContentLoaded', () => {
             network.joinRoom(roomId, username);
             gameManager.addPlayer(username, 'away');
             gameManager.setLocalPlayer(1);
-            // For local play, go directly to selection
             gameManager.state = 'selection';
             if (gameManager.onStateChange) gameManager.onStateChange(gameManager.state, gameManager);
         }
     });
 
     // ============================================
-    // MAIN GAME LOOP
+    // GAME LOOP
     // ============================================
     let lastTime = 0;
     function gameLoop(time) {
@@ -367,21 +360,13 @@ window.addEventListener('DOMContentLoaded', () => {
 
     requestAnimationFrame(gameLoop);
 
-    // Initialize engine
     engine.init().then(() => {
         engine.start();
-        network.connect();
     }).catch(err => {
         console.error('Failed to initialize engine:', err);
     });
 
-    // Export for external access
     window.engine = engine;
     window.gameManager = gameManager;
     window.network = network;
-    window.startPowerBar = startPowerBar;
-    window.stopPowerBar = stopPowerBar;
-    window.selectedShooters = selectedShooters;
-    window.selectedGK = selectedGK;
-    window.getCurrentShooter = getCurrentShooter;
 });
