@@ -1,0 +1,135 @@
+export const SHOOTERS = [
+    {
+        id: 'cr7',
+        name: 'Cristiano Ronaldo',
+        nationality: 'Portugal',
+        power: 94,
+        accuracy: 88,
+        curve: 82,
+        technique: 90,
+        specialty: 'Knuckleball',
+        rating: 91
+    },
+    {
+        id: 'messi',
+        name: 'Lionel Messi',
+        nationality: 'Argentina',
+        power: 82,
+        accuracy: 96,
+        curve: 94,
+        technique: 98,
+        specialty: 'Curve shots',
+        rating: 93
+    },
+    {
+        id: 'rcarlos',
+        name: 'Roberto Carlos',
+        nationality: 'Brazil',
+        power: 98,
+        accuracy: 85,
+        curve: 97,
+        technique: 88,
+        specialty: 'Trivela',
+        rating: 90
+    },
+    {
+        id: 'beckham',
+        name: 'David Beckham',
+        nationality: 'England',
+        power: 86,
+        accuracy: 94,
+        curve: 98,
+        technique: 92,
+        specialty: 'Curve shots',
+        rating: 89
+    },
+    {
+        id: 'juninho',
+        name: 'Juninho Pernambucano',
+        nationality: 'Brazil',
+        power: 88,
+        accuracy: 98,
+        curve: 95,
+        technique: 96,
+        specialty: 'Knuckleball',
+        rating: 92
+    },
+    { id: 'ronaldinho', name: 'Ronaldinho', nationality: 'Brazil', power: 85, accuracy: 92, curve: 96, technique: 97, specialty: 'Curve shots', rating: 91 },
+    { id: 'zico', name: 'Zico', nationality: 'Brazil', power: 84, accuracy: 95, curve: 94, technique: 95, specialty: 'Curve shots', rating: 90 },
+    { id: 'pirlo', name: 'Andrea Pirlo', nationality: 'Italy', power: 82, accuracy: 96, curve: 95, technique: 98, specialty: 'Dip Shot', rating: 90 },
+    { id: 'bale', name: 'Gareth Bale', nationality: 'Wales', power: 93, accuracy: 88, curve: 90, technique: 89, specialty: 'Knuckleball', rating: 89 },
+    { id: 'jwp', name: 'James Ward-Prowse', nationality: 'England', power: 85, accuracy: 97, curve: 96, technique: 94, specialty: 'Curve shots', rating: 87 },
+    { id: 'hakan', name: 'Hakan Çalhanoğlu', nationality: 'Turkey', power: 89, accuracy: 94, curve: 95, technique: 93, specialty: 'Dip Shot', rating: 86 },
+    { id: 'neymar', name: 'Neymar', nationality: 'Brazil', power: 83, accuracy: 90, curve: 94, technique: 96, specialty: 'Curve shots', rating: 90 },
+    { id: 'kdb', name: 'Kevin De Bruyne', nationality: 'Belgium', power: 91, accuracy: 92, curve: 88, technique: 95, specialty: 'Curve shots', rating: 91 },
+    { id: 'henry', name: 'Thierry Henry', nationality: 'France', power: 86, accuracy: 92, curve: 89, technique: 94, specialty: 'Curve shots', rating: 91 },
+    { id: 'gerrard', name: 'Steven Gerrard', nationality: 'England', power: 95, accuracy: 90, curve: 88, technique: 91, specialty: 'Power Shot', rating: 89 },
+    { id: 'delpiero', name: 'Alessandro Del Piero', nationality: 'Italy', power: 83, accuracy: 94, curve: 96, technique: 95, specialty: 'Curve shots', rating: 90 },
+    { id: 'maradona', name: 'Diego Maradona', nationality: 'Argentina', power: 84, accuracy: 96, curve: 97, technique: 99, specialty: 'Curve shots', rating: 94 },
+    { id: 'koeman', name: 'Ronald Koeman', nationality: 'Netherlands', power: 99, accuracy: 90, curve: 85, technique: 87, specialty: 'Power Shot', rating: 88 },
+    { id: 'mihajlovic', name: 'Sinisa Mihajlovic', nationality: 'Serbia', power: 96, accuracy: 98, curve: 99, technique: 94, specialty: 'Curve shots', rating: 92 },
+    { id: 'rivaldo', name: 'Rivaldo', nationality: 'Brazil', power: 94, accuracy: 92, curve: 95, technique: 93, specialty: 'Curve shots', rating: 91 },
+    { id: 'rooney', name: 'Wayne Rooney', nationality: 'England', power: 92, accuracy: 88, curve: 85, technique: 89, specialty: 'Power Shot', rating: 88 },
+    { id: 'lampard', name: 'Frank Lampard', nationality: 'England', power: 93, accuracy: 91, curve: 86, technique: 90, specialty: 'Power Shot', rating: 89 },
+    { id: 'recoba', name: 'Alvaro Recoba', nationality: 'Uruguay', power: 90, accuracy: 95, curve: 99, technique: 96, specialty: 'Curve shots', rating: 89 },
+    { id: 'totti', name: 'Francesco Totti', nationality: 'Italy', power: 95, accuracy: 93, curve: 91, technique: 97, specialty: 'Power Shot', rating: 91 },
+    { id: 'sneijder', name: 'Wesley Sneijder', nationality: 'Netherlands', power: 90, accuracy: 93, curve: 94, technique: 95, specialty: 'Curve shots', rating: 89 },
+    { id: 'forlan', name: 'Diego Forlán', nationality: 'Uruguay', power: 92, accuracy: 90, curve: 93, technique: 91, specialty: 'Knuckleball', rating: 88 },
+    { id: 'payet', name: 'Dimitri Payet', nationality: 'France', power: 84, accuracy: 95, curve: 96, technique: 94, specialty: 'Curve shots', rating: 86 },
+    { id: 'reus', name: 'Marco Reus', nationality: 'Germany', power: 86, accuracy: 91, curve: 90, technique: 92, specialty: 'Curve shots', rating: 87 },
+    { id: 'ozil', name: 'Mesut Özil', nationality: 'Germany', power: 80, accuracy: 92, curve: 94, technique: 96, specialty: 'Curve shots', rating: 88 }
+
+    // ... Add more to reach 30+
+];
+
+export const GOALKEEPERS = [
+    {
+        id: 'buffon',
+        name: 'Gianluigi Buffon',
+        nationality: 'Italy',
+        reflexes: 92,
+        diving: 90,
+        jump: 85,
+        positioning: 96,
+        speed: 80,
+        handling: 94,
+        rating: 92
+    },
+    {
+        id: 'neuer',
+        name: 'Manuel Neuer',
+        nationality: 'Germany',
+        reflexes: 94,
+        diving: 91,
+        jump: 88,
+        positioning: 92,
+        speed: 95,
+        handling: 90,
+        rating: 93
+    },
+    {
+        id: 'casillas',
+        name: 'Iker Casillas',
+        nationality: 'Spain',
+        reflexes: 97,
+        diving: 95,
+        jump: 90,
+        positioning: 88,
+        speed: 92,
+        handling: 85,
+        rating: 91
+    },
+    { id: 'cech', name: 'Petr Čech', nationality: 'Czech Republic', reflexes: 93, diving: 91, jump: 86, positioning: 94, speed: 78, handling: 92, rating: 91 },
+    { id: 'vds', name: 'Edwin van der Sar', nationality: 'Netherlands', reflexes: 90, diving: 92, jump: 85, positioning: 97, speed: 75, handling: 95, rating: 91 },
+    { id: 'yashin', name: 'Lev Yashin', nationality: 'USSR', reflexes: 99, diving: 98, jump: 96, positioning: 99, speed: 90, handling: 92, rating: 95 },
+    { id: 'schmeichel', name: 'Peter Schmeichel', nationality: 'Denmark', reflexes: 95, diving: 93, jump: 92, positioning: 91, speed: 82, handling: 89, rating: 92 },
+    { id: 'kahn', name: 'Oliver Kahn', nationality: 'Germany', reflexes: 96, diving: 92, jump: 94, positioning: 95, speed: 85, handling: 91, rating: 92 },
+    { id: 'courtois', name: 'Thibaut Courtois', nationality: 'Belgium', reflexes: 91, diving: 93, jump: 85, positioning: 94, speed: 72, handling: 90, rating: 91 },
+    { id: 'alisson', name: 'Alisson Becker', nationality: 'Brazil', reflexes: 93, diving: 89, jump: 86, positioning: 95, speed: 88, handling: 91, rating: 90 },
+    { id: 'donnarumma', name: 'Gianluigi Donnarumma', nationality: 'Italy', reflexes: 94, diving: 92, jump: 91, positioning: 88, speed: 80, handling: 84, rating: 89 },
+    { id: 'degea', name: 'David de Gea', nationality: 'Spain', reflexes: 96, diving: 94, jump: 92, positioning: 85, speed: 88, handling: 82, rating: 89 },
+    { id: 'terstegen', name: 'Marc-André ter Stegen', nationality: 'Germany', reflexes: 92, diving: 88, jump: 86, positioning: 90, speed: 90, handling: 88, rating: 89 },
+    { id: 'dida', name: 'Dida', nationality: 'Brazil', reflexes: 93, diving: 91, jump: 93, positioning: 87, speed: 82, handling: 85, rating: 88 },
+    { id: 'jcesar', name: 'Julio César', nationality: 'Brazil', reflexes: 95, diving: 94, jump: 91, positioning: 90, speed: 86, handling: 88, rating: 89 }
+
+];
